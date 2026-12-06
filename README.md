@@ -1,5 +1,7 @@
 # NetOptimize
 
+**Version 2.0.0** · [Releases](https://github.com/oklo0/NetOptimize/releases) · [Changelog](CHANGELOG.md)
+
 A small, transparent Windows toolkit to **shave latency and jitter** off a PC and to **measure the result** — no magic, no "0 ms" snake oil.
 
 It does three things:
@@ -152,3 +154,10 @@ If someone promises "ping 0 ms" or "−300 ms", they are selling a placebo.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Versioning
+
+The suite follows [Semantic Versioning](https://semver.org/). The current version
+is stored in [`VERSION`](VERSION) and embedded in every JSON backup/report as
+`scriptVersion`. Release history is in [CHANGELOG.md](CHANGELOG.md), tagged
+releases are on the [Releases](https://github.com/oklo0/NetOptimize/releases) page.

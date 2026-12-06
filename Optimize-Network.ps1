@@ -40,6 +40,7 @@ $script:NicPowerBackup = $null
 $script:ActiveScheme = $null
 $script:QosPolicies = New-Object System.Collections.ArrayList
 $script:Changed = 0
+$script:Version = '2.0.0'
 
 # Accept both "-GameProcesses cs2,valorant" (one string) and "-GameProcesses cs2 valorant"
 if ($GameProcesses) {
@@ -58,6 +59,7 @@ function Dry($t)     { Write-Host "  [DRY] $t" -ForegroundColor DarkCyan; $scrip
 # ---------- Само-повышение прав (кроме DryRun) ----------
 $wid = [Security.Principal.WindowsIdentity]::GetCurrent()
 $isAdmin = (New-Object Security.Principal.WindowsPrincipal($wid)).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+Write-Host ("NetOptimize {0}" -f $script:Version) -ForegroundColor DarkGray
 if (-not $isAdmin -and -not $script:DryRun) {
     Write-Host "Нужны права администратора. Перезапускаю через UAC..." -ForegroundColor Yellow
     $argsList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"{0}"' -f $PSCommandPath))
@@ -498,7 +500,7 @@ if (-not $NoBackup -and -not $script:DryRun -and $script:Changed -gt 0) {
         $obj = [ordered]@{
             created        = (Get-Date).ToString('s')
             computer       = $env:COMPUTERNAME
-            scriptVersion  = '2.0'
+            scriptVersion  = $script:Version
             powerScheme    = $prevScheme
             nicPower       = $script:NicPowerBackup
             advanced       = @($script:AdvBackup)

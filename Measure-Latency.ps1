@@ -34,6 +34,8 @@ param(
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 
+$script:Version = '2.0.0'
+
 $script:Notes = New-Object System.Collections.Generic.List[string]
 $script:Root  = $PSScriptRoot
 function Head($t) { Write-Host ""; Write-Host "=== $t ===" -ForegroundColor Cyan }
@@ -270,7 +272,7 @@ if ($adapter -and $adapter.InterfaceDescription -match 'Wi-Fi|Wireless|WLAN|802\
 # ----------------------------------------------------------------------
 # Measurements
 # ----------------------------------------------------------------------
-Head "Latency measurement"
+Head ("Latency measurement  (NetOptimize {0})" -f $script:Version)
 Write-Host ("Targets : {0}" -f ($Targets -join ', ')) -ForegroundColor Gray
 Write-Host ("Packets : {0} per target, timeout {1} ms" -f $Count, $TimeoutMs) -ForegroundColor Gray
 
@@ -403,7 +405,7 @@ else                   { $grade = 'F' }
 $report = [ordered]@{
     created       = (Get-Date).ToString('s')
     computer      = $env:COMPUTERNAME
-    scriptVersion = '2.0'
+    scriptVersion = $script:Version
     targets       = @($Targets)
     score         = $score
     grade         = $grade
