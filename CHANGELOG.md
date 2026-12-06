@@ -4,6 +4,47 @@ All notable changes to NetOptimize are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-12-06
+
+Restructured into **7 `.bat` entry points** (5 network, language switch, local
+server) on top of one engine. Old launchers are gone; every action lives in
+`NetOptimize.ps1`.
+
+### Added
+
+- `1-Optimize.bat` — step 1: apply / roll back from a backup / dry run, with
+  UAC self-elevation and a versioned JSON backup.
+- `2-Fine-Tune.bat` — step 2 after reboot: RSC, LLMNR, NetBIOS,
+  Teredo/ISATAP off, fastest-DNS benchmark and apply, MTU probe, DNS flush.
+- `3-Game-Mode.bat` — step 3: 0.5 ms timer + game process priority, restored
+  on exit.
+- `4-Test-Ping.bat` — ranked multi-server ping test (RTT / jitter / p95 /
+  loss) with CSV reports and a custom server list.
+- `5-Test-Network.bat` — 0–100 network rating with letter grade, bufferbloat
+  check, system snapshot and "what to fix".
+- `Language.bat` — RU/EN switch that deletes the previous pack in
+  `lang-active\` and downloads the new one from GitHub; built-in packs in
+  `lang\` are the offline fallback.
+- `NetBoost-Server.bat` — local NetBoost server: caching DNS forwarder on
+  `127.0.0.1:53` plus a 0.5 ms timer, with start / stop / status and automatic
+  DNS restore.
+- Nested i18n packs `lang\ru.json` and `lang\en.json`; an active downloaded
+  pack in `lang-active\` selected by `active.txt`.
+
+### Changed
+
+- One engine `NetOptimize.ps1` with `-Action` replaces `Optimize-Network.ps1`,
+  `Restore-Network.ps1`, `Measure-Latency.ps1`, `Game-Mode.ps1` and
+  `Ping-Monitor.ps1`.
+- README rewritten around the 7 launchers, the local server and the honest
+  limits of what caching/timers can and cannot do.
+
+### Fixed
+
+- `-Targets` is now honoured by the rating and monitor actions (a local
+  variable shadowed the parameter).
+- Restored parameter forwarding through UAC elevation for every action.
+
 ## [2.0.0] - 2026-12-06
 
 First tagged release. The toolkit is now measurable end to end: baseline,
@@ -58,5 +99,6 @@ optimize, compare, revert.
   backup) and `Ping-Monitor.ps1` (live ping monitor with CSV logging).
 - MIT license and anonymous README.
 
+[3.0.0]: https://github.com/oklo0/NetOptimize/releases/tag/v3.0.0
 [2.0.0]: https://github.com/oklo0/NetOptimize/releases/tag/v2.0.0
 [1.0.0]: https://github.com/oklo0/NetOptimize/releases/tag/v1.0.0

@@ -6,6 +6,11 @@ ping-log-*.csv
 reports/
 backups/
 
+# Runtime state: active language pack, custom server list, local server state
+lang-active/
+servers.json
+server.state.json
+
 # OS / editor cruft
 Thumbs.db
 desktop.ini
