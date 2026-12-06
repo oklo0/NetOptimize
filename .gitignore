@@ -2,6 +2,10 @@
 ping-log-*.csv
 *.log
 
+# Local measurement / backup output (machine-specific, never published)
+reports/
+backups/
+
 # OS / editor cruft
 Thumbs.db
 desktop.ini
