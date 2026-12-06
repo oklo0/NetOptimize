@@ -55,7 +55,7 @@ $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 
 $script:Root = Split-Path -Parent $PSCommandPath
-$script:Version = '3.0.0'
+$script:Version = '3.0.1'
 $script:DryRun = [bool]$DryRun
 $script:NoBackup = [bool]$NoBackup
 $script:SkipAdapterRestart = [bool]$SkipAdapterRestart

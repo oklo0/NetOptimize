@@ -4,6 +4,14 @@ All notable changes to NetOptimize are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] - 2026-12-06
+
+### Added
+
+- `sourcecode/` — a self-contained copy of every code file (the engine, all
+  7 launchers and both language packs). It runs on its own: `lang\` is
+  included, so the `.bat` files work directly from that folder.
+
 ## [3.0.0] - 2026-12-06
 
 Restructured into **7 `.bat` entry points** (5 network, language switch, local
@@ -99,6 +107,7 @@ optimize, compare, revert.
   backup) and `Ping-Monitor.ps1` (live ping monitor with CSV logging).
 - MIT license and anonymous README.
 
+[3.0.1]: https://github.com/oklo0/NetOptimize/releases/tag/v3.0.1
 [3.0.0]: https://github.com/oklo0/NetOptimize/releases/tag/v3.0.0
 [2.0.0]: https://github.com/oklo0/NetOptimize/releases/tag/v2.0.0
 [1.0.0]: https://github.com/oklo0/NetOptimize/releases/tag/v1.0.0

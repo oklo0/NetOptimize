@@ -1,6 +1,6 @@
 # NetOptimize
 
-**Version 3.0.0** · [Releases](https://github.com/oklo0/NetOptimize/releases) · [Changelog](CHANGELOG.md)
+**Version 3.0.1** · [Releases](https://github.com/oklo0/NetOptimize/releases) · [Changelog](CHANGELOG.md)
 
 A small, transparent Windows toolkit to **shave latency and jitter** off a PC and to **measure the result** — no magic, no "0 ms" snake oil.
 
