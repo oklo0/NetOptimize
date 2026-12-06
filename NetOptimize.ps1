@@ -48,17 +48,19 @@ param(
 
     [int]$Port = 53,
     [string[]]$Upstreams = @(),
-    [switch]$NoDnsChange
+    [switch]$NoDnsChange,
+    [switch]$Yes
 )
 
 $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 
 $script:Root = Split-Path -Parent $PSCommandPath
-$script:Version = '3.0.1'
+$script:Version = '3.1.1'
 $script:DryRun = [bool]$DryRun
 $script:NoBackup = [bool]$NoBackup
 $script:SkipAdapterRestart = [bool]$SkipAdapterRestart
+$script:ForceYes = [bool]$Yes
 $script:Changed = 0
 
 # ======================================================================
@@ -774,7 +776,7 @@ function Invoke-Restore {
     Info ('{0}: {1}  {2}: {3}' -f (T 'restore.created'), $data.created, (T 'restore.computer'), $data.computer)
     Info (TF 'restore.counts' @(@($data.registry).Count, @($data.advanced).Count, @($data.power).Count))
     if ($script:DryRun) { Write-Host (T 'common.dryRun') -ForegroundColor Yellow }
-    else {
+    elseif (-not $script:ForceYes) {
         $ans = Read-Host (T 'restore.confirm')
         if (-not (Test-Yes $ans)) { Info (T 'common.cancel'); return }
     }
@@ -1066,7 +1068,7 @@ function Invoke-FineTune {
         Ok ((L 'Быстрейший DNS: {0} ({1} ms)' 'Fastest DNS: {0} ({1} ms)') -f $bestDns.server, (Val $bestDns.avg))
         $applyDns = $false
         if (-not $NoDnsChange) {
-            if ($script:DryRun) { $applyDns = $true }
+            if ($script:ForceYes -or $script:DryRun) { $applyDns = $true }
             else {
                 $msg = (L 'Применить {0} на всех активных интерфейсах? [Y/n]' 'Apply {0} to all active interfaces? [Y/n]') -f $bestDns.server
                 $ans = Read-Host $msg

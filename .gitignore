@@ -11,6 +11,11 @@ lang-active/
 servers.json
 server.state.json
 
+# GUI build output
+gui/bin/
+gui/target/
+gui/rust-core/target/
+
 # OS / editor cruft
 Thumbs.db
 desktop.ini

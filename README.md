@@ -1,6 +1,6 @@
 # NetOptimize
 
-**Version 3.0.1** · [Releases](https://github.com/oklo0/NetOptimize/releases) · [Changelog](CHANGELOG.md)
+**Version 3.1.1** · [Releases](https://github.com/oklo0/NetOptimize/releases) · [Changelog](CHANGELOG.md)
 
 A small, transparent Windows toolkit to **shave latency and jitter** off a PC and to **measure the result** — no magic, no "0 ms" snake oil.
 
@@ -71,6 +71,30 @@ Stop it from the same menu, and your original DNS servers are restored from save
 ## Language switch
 
 `Language.bat` (menu RU/EN) removes the current pack in `lang-active\` and downloads the selected one from `raw.githubusercontent.com`. If GitHub is unreachable, the built-in pack in `lang\` is used, so the toolkit always runs.
+
+---
+
+## The native GUI (v3.1.1)
+
+A desktop GUI for NetOptimize, implemented in **C++ (Win32) + Rust (cdylib core)** and shipped as `gui\bin\NetOptimize-GUI.exe` (built by `gui\build.ps1`).
+
+- **C++ side** (`gui\src\main.cpp`) — Win32 window with tabs: *Подключения* (adapters, DNS, MTU, adapter state), *Тесты* (ping / rating), *Оптимизация* (apply, restore, fine-tune, timer, server, language), *Журнал* (engine log).
+- **Rust core** (`gui\rust-core\`) — `netopt_core.dll` (cdylib) that wraps OS-level calls (ICMP, DNS via engine, netsh) and invokes the single PowerShell engine.
+
+```bat
+powershell -ExecutionPolicy Bypass -File gui\build.ps1
+gui\bin\NetOptimize-GUI.exe
+```
+
+Selftest (console):
+
+```bat
+gui\bin\NetOptimize-GUI.exe --selftest
+```
+
+Writes `selftest.txt` next to the exe with version / admin / adapters / ping / server status.
+
+The GUI drives the same engine (`NetOptimize.ps1`) and the same actions as the `.bat` files — no second implementation. Real network mutations (optimize / restore / fine-tune / server start) require elevation; the GUI surfaces the admin state and hands over to the engine when needed.
 
 ---
 

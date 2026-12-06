@@ -4,6 +4,14 @@ All notable changes to NetOptimize are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.1.1] - 2026-12-06
+
+### Added
+
+- Native desktop GUI (`NetOptimize-GUI.exe`) implemented in C++ (Win32) + Rust
+  (`netopt_core.dll` cdylib), shipped as version **3.1.1**. Source in `gui/`
+  (build via `gui\build.ps1`), mirrors into `sourcecode/gui/`.
+
 ## [3.0.1] - 2026-12-06
 
 ### Added
