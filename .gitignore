@@ -1,0 +1,9 @@
+# Ping monitor logs
+ping-log-*.csv
+*.log
+
+# OS / editor cruft
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
