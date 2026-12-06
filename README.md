@@ -14,7 +14,7 @@ It does three things:
 
 ```bat
 :: 1. measure the "before" state
-Run-Measure.bat -Baseline
+Run-Baseline.bat
 
 :: 2. apply tweaks (self-elevates via UAC), then reboot
 Run-Optimize.bat
@@ -28,7 +28,7 @@ Run-Game-Mode.bat -Process cs2
 
 Russian launchers with the same behavior: `Запустить-оптимизацию-от-админа.bat`, `Замерить-задержку.bat`, `Откатить-настройки.bat`, `Игровой-режим.bat`.
 
-**Быстрый старт:** `Run-Measure.bat -Baseline` → `Run-Optimize.bat` (от администратора) → перезагрузка → `Run-Measure.bat` → перед игрой `Run-Game-Mode.bat -Process имя_игры`.
+**Быстрый старт:** `Run-Baseline.bat` → `Run-Optimize.bat` (от администратора) → перезагрузка → `Run-Measure.bat` → перед игрой `Run-Game-Mode.bat -Process имя_игры`.
 
 Requirements: Windows 10/11, PowerShell 5.1+, administrator rights for `Optimize`/`Restore`/`Game-Mode`.
 
