@@ -11,6 +11,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Native desktop GUI (`NetOptimize-GUI.exe`) implemented in C++ (Win32) + Rust
   (`netopt_core.dll` cdylib), shipped as version **3.1.1**. Source in `gui/`
   (build via `gui\build.ps1`), mirrors into `sourcecode/gui/`.
+- The GUI is fully custom-drawn with GDI+ (dark theme, sidebar navigation,
+  rounded cards, pill buttons, DPI scaling) rather than stock Win32 controls.
+- Bilingual interface (Russian/English) that follows the engine's active
+  language and switches live; child-process output is decoded as UTF-8 with an
+  OEM/ANSI fallback, so Cyrillic and `±` no longer render as replacement
+  characters.
 
 ## [3.0.1] - 2026-12-06
 
