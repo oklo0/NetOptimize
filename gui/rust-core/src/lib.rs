@@ -33,6 +33,53 @@ fn set_out(out: *mut c_char, cap: c_int, s: &str) -> c_int {
     0
 }
 
+#[link(name = "kernel32")]
+extern "system" {
+    fn MultiByteToWideChar(
+        codepage: u32,
+        flags: u32,
+        mbstr: *const u8,
+        cbmb: i32,
+        wcstr: *mut u16,
+        cchwide: i32,
+    ) -> i32;
+    fn GetOEMCP() -> u32;
+    fn GetACP() -> u32;
+}
+
+fn decode_cp(bytes: &[u8], cp: u32) -> String {
+    if bytes.is_empty() {
+        return String::new();
+    }
+    unsafe {
+        let n = MultiByteToWideChar(cp, 0, bytes.as_ptr(), bytes.len() as i32, std::ptr::null_mut(), 0);
+        if n <= 0 {
+            return String::new();
+        }
+        let mut w = vec![0u16; n as usize];
+        let m = MultiByteToWideChar(cp, 0, bytes.as_ptr(), bytes.len() as i32, w.as_mut_ptr(), n);
+        if m <= 0 {
+            return String::new();
+        }
+        String::from_utf16_lossy(&w[..m as usize])
+    }
+}
+
+/// Decode child-process output. The engine writes UTF-8, but PowerShell and
+/// netsh diagnostics on non-English Windows use the OEM/ANSI code page.
+fn decode_bytes(bytes: &[u8]) -> String {
+    if let Ok(s) = std::str::from_utf8(bytes) {
+        return s.to_string();
+    }
+    for cp in unsafe { [GetOEMCP(), GetACP()] } {
+        let text = decode_cp(bytes, cp);
+        if !text.is_empty() {
+            return text;
+        }
+    }
+    String::from_utf8_lossy(bytes).to_string()
+}
+
 fn run_capture(args: &[&str], timeout_ms: u64) -> String {
     let mut c = Command::new("powershell.exe");
     c.args(&["-NoProfile", "-ExecutionPolicy", "Bypass"]);
@@ -55,9 +102,9 @@ fn run_capture(args: &[&str], timeout_ms: u64) -> String {
         std::thread::sleep(Duration::from_millis(60));
     }
     let out = child.wait_with_output().expect("wait");
-    let mut s = String::from_utf8_lossy(&out.stdout).to_string();
+    let mut s = decode_bytes(&out.stdout);
     s.push('\n');
-    s.push_str(&String::from_utf8_lossy(&out.stderr));
+    s.push_str(&decode_bytes(&out.stderr));
     s
 }
 
@@ -145,8 +192,8 @@ pub extern "C" fn no_version(out: *mut c_char, cap: c_int) -> c_int {
 }
 
 #[no_mangle]
-pub extern "C" fn no_is_admin(out: *mut c_char, cap: c_int) -> c_int {
-    set_out(out, cap, if no_is_admin_impl() == 1 { "1" } else { "0" })
+pub extern "C" fn no_is_admin() -> c_int {
+    no_is_admin_impl()
 }
 
 #[no_mangle]
